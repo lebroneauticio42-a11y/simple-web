@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hobbies — Clean & Simple</title>
+  <meta name="description" content="A clean single-page website showcasing hobbies like basketball, photography, reading and cooking." />
+  <style>
+    /* Reset-ish */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Roboto, system-ui, -apple-system, 'Segoe UI', Arial;line-height:1.4;color:#0f172a}
+
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(15,23,42,0.06);
+      --radius:12px;
+    }
+
+    body{background:linear-gradient(180deg,var(--bg),#ffffff 60%);padding:32px}
+    .site{max-width:980px;margin:0 auto}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)}
+    h1{font-size:1.15rem;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+    nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin-bottom:28px}
+    .intro{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .intro h2{margin-top:0;margin-bottom:8px}
+    .intro p{margin:0;color:var(--muted)}
+
+    .profile{background:linear-gradient(180deg,var(--glass),transparent);padding:18px;border-radius:12px;border:1px solid rgba(15,23,42,0.03)}
+    .profile .stat{display:flex;justify-content:space-between;margin-bottom:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:#042;box-shadow:0 6px 14px rgba(14,165,164,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted)}
+
+    /* Hobby grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.03)}
+    .card h3{margin:0 0 8px 0}
+    .meta{font-size:0.9rem;color:var(--muted);margin-bottom:10px}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;font-size:0.8rem;background:#ecfeff;color:#035047;margin-right:8px}
+
+    /* basketball specific */
+    .court{height:120px;border-radius:10px;background:linear-gradient(180deg,#fff 0%,#f0f9ff 100%);display:flex;align-items:center;justify-content:center;color:#0f172a;font-weight:700}
+
+    footer{margin-top:32px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* responsive */
+    @media (max-width:840px){
+      .hero{grid-template-columns:1fr}
+      .site{padding:0 18px}
+    }
+    /* simple alive animations */
+    .card{transition:transform .3s ease, box-shadow .3s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(15,23,42,0.12)}
+
+    .hero, .card{
+      animation:fadeIn .8s ease forwards;
+      opacity:0;
+    }
+    @keyframes fadeIn{to{opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">HB</div>
+        <div>
+          <h1>Hobbies</h1>
+          <p class="lead">Simple showcase of things to do — basketball, photography, reading, cooking.</p>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#hobbies">Hobbies</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro">
+        <div class="intro card" id="intro">
+          <h2>Play. Create. Read. Cook.</h2>
+          <p>Hobbies keep life balanced. Pick a favorite below to see a quick guide, equipment suggestions, and simple next steps you can do this week.</p>
+
+          <div style="display:flex;gap:8px;margin-top:16px">
+            <a class="btn btn-primary" href="#basketball">Explore Basketball</a>
+            <a class="btn btn-ghost" href="#hobbies">See all</a>
+          </div>
+        </div>
+
+        <aside class="profile" aria-label="profile card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#fde68a,#fb923c);display:flex;align-items:center;justify-content:center;font-weight:800">YA</div>
+            <div>
+              <strong>You're invited</strong>
+              <div style="color:var(--muted);font-size:0.9rem">Try one hobby for 30 days</div>
+            </div>
+          </div>
+          <div class="stat"><span>Days tried</span><strong>0</strong></div>
+          <div class="stat"><span>Favourites</span><strong>Basketball</strong></div>
+        </aside>
+      </section>
+
+      <section id="hobbies" aria-labelledby="hobby-heading">
+        <h2 id="hobby-heading" style="margin-bottom:12px">Hobby Picks</h2>
+        <div class="grid">
+
+          <!-- Basketball -->
+          <article class="card" id="basketball">
+            <h3>Basketball</h3>
+            <div class="meta">Team sport • Cardio • Coordination</div>
+            <div class="court" role="img" aria-label="Basketball court illustration">🏀 Shoot hoops</div>
+            <p style="margin-top:10px;color:var(--muted);">Quick start: find a local court, warm up for 10 minutes, practice layups and free throws for 20 minutes.</p>
+            <div style="margin-top:12px">
+              <span class="badge">Ball</span>
+              <span class="badge">Sneakers</span>
+              <span class="badge">Water</span>
+            </div>
+          </article>
+
+          <!-- Photography -->
+          <article class="card" id="photography">
+            <h3>Photography</h3>
+            <div class="meta">Creative • Observational • Visual</div>
+            <div style="height:120px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff7ed);display:flex;align-items:center;justify-content:center;font-weight:700">📷 Capture moments</div>
+            <p style="margin-top:10px;color:var(--muted);">Quick start: use your phone — try the rule of thirds, shoot during golden hour, and edit minimal adjustments.</p>
+            <div style="margin-top:12px">
+              <span class="badge">Phone/Camera</span>
+              <span class="badge">Tripod</span>
+            </div>
+          </article>
+
+          <!-- Reading -->
+          <article class="card" id="reading">
+            <h3>Reading</h3>
+            <div class="meta">Relaxing • Educational • Imaginative</div>
+            <div style="height:120px;border-radius:10px;background:linear-gradient(180deg,#fff,#f0fff4);display:flex;align-items:center;justify-content:center;font-weight:700">📚 Open a book</div>
+            <p style="margin-top:10px;color:var(--muted);">Quick start: set a 20-minute daily reading time. Try a short novel or essays to build momentum.</p>
+            <div style="margin-top:12px">
+              <span class="badge">Book</span>
+              <span class="badge">Lamp</span>
+            </div>
+          </article>
+
+          <!-- Cooking -->
+          <article class="card" id="cooking">
+            <h3>Cooking</h3>
+            <div class="meta">Practical • Creative • Delicious</div>
+            <div style="height:120px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff1f2);display:flex;align-items:center;justify-content:center;font-weight:700">🍳 Make something</div>
+            <p style="margin-top:10px;color:var(--muted);">Quick start: try one simple recipe — omelette, pasta, or a stir-fry. Focus on technique, not perfection.</p>
+            <div style="margin-top:12px">
+              <span class="badge">Pan</span>
+              <span class="badge">Knife</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:22px">
+        <div class="card">
+          <h2>About this page</h2>
+          <p style="color:var(--muted);margin:0">A minimal one-page layout you can edit. Swap content, add more hobbies, or connect it to a blog. The design keeps focus on the activity and how to start quickly.</p>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:20px">
+        <div class="card">
+          <h2>Contact</h2>
+          <p style="color:var(--muted);margin-bottom:12px">Want this customized for your favorite hobby? Send a message.</p>
+          <form onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:8px">
+            <input name="name" placeholder="Your name" aria-label="Your name" style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)" />
+            <input name="email" placeholder="Email" aria-label="Email" style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)" />
+            <textarea name="message" rows="3" placeholder="Tell me what you want" aria-label="Message" style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)"></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit">Send</button>
+              <button class="btn btn-ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with ❤️ — try a new hobby this month.
+    </footer>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const f = e.target;
+      alert('Thanks, ' + (f.name.value || 'friend') + '! (This demo form doesn\'t send data.)');
+      f.reset();
+    }
+  </script>
+</body>
+</html>
